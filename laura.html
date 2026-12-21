@@ -13,7 +13,7 @@
 body{margin:0;background:linear-gradient(180deg,var(--sky) 0,var(--bg) 900px);color:var(--pale);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;margin:0}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -309,12 +309,12 @@ function pick(){const [n,a,b]=ALL[Math.floor(Math.random()*ALL.length)];box.clas
 box.addEventListener('click',pick);again.addEventListener('click',pick);
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('#cheeseboard .rv').forEach(el=>el.addEventListener('transitionend',()=>{},{once:true}));
 
 /* active nav */
-const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===x.target.id));const on=nav.querySelector('a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===x.target.id));const on=nav.querySelector('a.on');if(on)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
 NAV.forEach(([i])=>{const s=document.getElementById(i);if(s)so.observe(s)});
 
 /* snow */
