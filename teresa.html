@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Christmas, Teresa!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:ital,wght@0,700;0,800;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#06231a;--bg:#0b3324;--bg2:#08281c;--card:#fffaf0;--ink:#231c14;--pale:#f6efe0;--red:#d0222e;--gold:#f0bd4f;--green:#1d7347}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,var(--sky) 0,var(--bg) 900px);color:var(--pale);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#snow{display:none}}
+</style>
+
+<style>
+/* --- sleigh: bigger, proper silhouette, stardust trail --- */
+.sleigh{top:9%!important;width:min(60vw,290px)!important;animation:fly 18s linear infinite!important;filter:drop-shadow(0 0 1.5px #f3d27a) drop-shadow(0 0 8px #fff3c466);z-index:1}
+.sleighwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dust{position:absolute;top:calc(9% + min(16vw,62px));left:-40%;margin-left:calc(-1 * min(12vw,54px));width:min(46vw,220px);height:6px;animation:fly 18s linear infinite;animation-delay:.45s}
+.dust i{position:absolute;top:0;width:4px;height:4px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px #f0bd4f;opacity:0;animation:tw 1.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+/* --- shooting star --- */
+.shoot{position:absolute;top:12%;left:12%;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;opacity:0;transform:rotate(-24deg);animation:shoot 9s ease-in 3s infinite;pointer-events:none}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}3%{opacity:1}10%{opacity:0;transform:translate(-160px,72px) rotate(-24deg)}100%{opacity:0}}
+/* --- gift tag in the hero --- */
+.tag{display:inline-flex;align-items:center;gap:10px;margin:16px auto 18px;background:#fff8e6;color:#1d7347;border-radius:10px 22px 22px 10px;padding:8px 18px 8px 14px;font-weight:900;font-size:15px;box-shadow:0 6px 0 #c9a06b,0 10px 20px rgba(0,0,0,.3);transform-origin:0 50%;animation:swing 4s ease-in-out infinite;position:relative}
+.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:#0b3324;box-shadow:inset 0 0 0 3px #f0bd4f}
+.tag b{color:#d0222e}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+/* --- advent doors: two across on phones, snow-capped, 'today' glow, finale door --- */
+.doors{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media(min-width:700px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.door,.door .dc{min-height:168px!important}
+.door .f{padding:14px!important}
+.door .f .num{font-size:52px!important}
+.door .f span{font-size:16px!important;line-height:1.2}
+.door .f::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:radial-gradient(circle at 50% 0,#fff 8px,transparent 9px) 0 5px/24px 14px repeat-x,linear-gradient(#fff,#fff) 0 0/100% 7px no-repeat;border-radius:18px 18px 0 0}
+.door .f .num{margin-top:8px}
+.door .bk{overflow:auto;padding:14px!important}
+.door .bk h3{font-size:17px!important}
+.door .bk p{font-size:13.5px!important}
+.door.finale{grid-column:span 2}
+.door.finale .f{background:linear-gradient(135deg,#d0222e,#8e121b)!important}
+.door.today .f{animation:glow 1.6s ease-in-out infinite alternate}
+.door.today .f small{color:#fff3c4;font-weight:900}
+@keyframes glow{from{box-shadow:inset 0 0 0 4px #f0bd4f,0 0 0 0 #f0bd4f88}to{box-shadow:inset 0 0 0 4px #fff3c4,0 0 26px 6px #f0bd4fcc}}
+.door .f .bow{position:absolute;right:12px;top:22px;width:34px;height:22px}
+/* --- footer snowman --- */
+.foot-scene{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-bottom:10px}
+.snowman{width:78px;height:110px;animation:bob 3.4s ease-in-out infinite}
+footer .made{display:block;margin-top:14px;color:#d9d2c0;font-size:13px;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.hero{position:relative;overflow:hidden;text-align:center;padding:0 0 10px}
+.string{position:relative;height:70px;z-index:3}
+.string svg{position:absolute;inset:0;width:100%;height:70px;overflow:visible}
+.bulb{position:absolute;width:14px;height:22px;border-radius:50% 50% 46% 46%;transform-origin:50% -5px;animation:glow 1.4s ease-in-out infinite alternate,sway 3s ease-in-out infinite alternate}
+.bulb::before{content:"";position:absolute;top:-6px;left:3px;width:8px;height:7px;background:#4a4636;border-radius:2px}
+@keyframes glow{0%{opacity:.4;box-shadow:none}100%{opacity:1;box-shadow:0 0 14px 4px currentColor,0 0 30px 6px currentColor}}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.scene{position:relative;max-width:820px;margin:0 auto;height:min(78vw,420px);z-index:2}
+.moon{position:absolute;right:8%;top:6%;width:min(22vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#f3e3a8 60%,#d9c27a);box-shadow:0 0 40px 10px #fff3c455,0 0 120px 40px #fff3c422}
+.sleigh{position:absolute;top:10%;left:-30%;width:min(40vw,190px);animation:fly 16s linear infinite}
+@keyframes fly{0%{left:-35%;transform:translateY(0)}50%{transform:translateY(-18px)}100%{left:110%;transform:translateY(6px)}}
+.tree{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.tree .l{animation:tb 1.2s ease-in-out infinite alternate}
+.tree .l:nth-of-type(3n){animation-delay:.4s}.tree .l:nth-of-type(3n+1){animation-delay:.8s}
+@keyframes tb{from{opacity:.25}to{opacity:1}}
+.tree .star{transform-origin:150px 22px;animation:spin 8s linear infinite}
+.tree .halo{transform-origin:150px 22px;animation:pulse 2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.35}}
+.tree .orn{transform-box:fill-box;transform-origin:50% 0;animation:jig 2.6s ease-in-out infinite alternate}
+@keyframes jig{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.gifts{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(90vw,520px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.gift{position:relative;border-radius:4px;animation:hop 3s ease-in-out infinite}
+.gift::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:var(--gold)}
+.gift::after{content:"";position:absolute;top:-10px;left:30%;width:40%;height:12px;border:4px solid var(--gold);border-radius:50% 50% 0 0;border-bottom:0}
+@keyframes hop{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(-8px) rotate(-3deg)}}
+.hero h1{font-family:'Mountains of Christmas','Playfair Display',serif;font-size:clamp(44px,13vw,82px);line-height:.95;margin:18px 0 4px;background:linear-gradient(100deg,#fff6d6 0%,#f0bd4f 30%,#fff 45%,#f0bd4f 60%,#c98b1c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+@keyframes sheen{to{background-position:-250% 0}}
+.hero .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,5.5vw,26px);color:#fff;margin:0 0 14px}
+.count{display:inline-flex;gap:10px;align-items:stretch;margin:4px 0 16px}
+.count div{background:var(--red);border-radius:12px;padding:8px 12px;min-width:68px;box-shadow:0 4px 0 #8e121b}
+.count b{display:block;font:900 30px/1 Lato,sans-serif;color:#fff}
+.count small{font-size:12px;color:#ffe1e1}
+.hero .intro{max-width:34em;margin:0 auto 6px;color:#e9e2d0}
+.tinsel{display:block;width:100%;height:34px;position:relative;z-index:2}
+.tinsel path{fill:none;stroke-linecap:round}
+.tinsel .a{stroke:#f0bd4f;stroke-width:9;stroke-dasharray:1 6;animation:shim 1s linear infinite}
+.tinsel .b{stroke:#fff3c4;stroke-width:4;stroke-dasharray:1 9;animation:shim 1.6s linear infinite reverse}
+@keyframes shim{to{stroke-dashoffset:-28}}
+</style>
+<header class="hero">
+  <div class="string" id="string" aria-hidden="true"><svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M-5 6 Q50 44 100 8 T200 8 T300 8 T405 6" stroke="#28261d" stroke-width="2.5" fill="none"/></svg></div>
+  <div class="scene" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="sleighwrap"><svg class="sleigh" viewBox="0 0 250 70" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="deer">
+  <ellipse cx="0" cy="0" rx="15" ry="6.5"/>
+  <path d="M10 -3 Q15 -10 18 -16 L23 -14 Q20 -7 14 0 Z"/>
+  <path d="M17 -17 Q22 -20 28 -18 Q29 -15 24 -13 L19 -12 Z"/>
+  <g fill="none" stroke-width="1.6" stroke-linecap="round">
+    <path d="M19 -19 Q17 -26 13 -29 M17 -24 L12 -24 M18 -21 Q21 -27 19 -32 M20 -26 L23 -29"/>
+    <path d="M11 3 L18 9 L25 10"/>
+    <path d="M7 4 L12 12 L18 15"/>
+    <path d="M-11 3 L-19 8 L-27 7"/>
+    <path d="M-8 4 L-14 12 L-21 14"/>
+  </g>
+  <path d="M-14 -3 Q-19 -6 -20 -3 Q-18 -1 -14 -1 Z"/>
+</g>
+</defs>
+<g fill="#0a1f16" stroke="#0a1f16">
+  <!-- reins -->
+  <path d="M80 44 Q112 40 132 42 Q170 44 210 40" fill="none" stroke-width="1"/>
+  <!-- reindeer, leading on the right -->
+  <use href="#deer" transform="translate(214 42)"/>
+  <use href="#deer" transform="translate(178 46)"/>
+  <use href="#deer" transform="translate(142 44)"/>
+  <!-- sleigh -->
+  <path d="M8 40 Q6 26 18 24 L22 24 Q16 30 20 40 L62 40 Q70 40 74 30 L80 30 Q78 46 64 50 L20 50 Q10 50 8 40 Z" stroke="none"/>
+  <path d="M4 58 L74 58 Q86 58 88 48 Q89 44 86 44" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M2 54 Q0 58 4 58" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M22 50 L20 58 M58 50 L60 58" stroke-width="2.2"/>
+  <!-- sack -->
+  <path d="M14 26 Q10 12 20 8 Q24 6 26 10 Q34 14 30 26 Z" stroke="none"/>
+  <!-- santa -->
+  <path d="M34 34 Q34 20 44 18 Q54 18 56 30 L56 36 Z" stroke="none"/>
+  <circle cx="46" cy="14" r="5.2" stroke="none"/>
+  <path d="M41 11 Q46 2 54 4 Q58 5 60 9 L52 10 Z" stroke="none"/>
+  <circle cx="61" cy="10" r="2.2" stroke="none"/>
+  <path d="M52 22 Q60 14 64 6" fill="none" stroke-width="3" stroke-linecap="round"/>
+</g>
+<circle cx="242" cy="25" r="2.4" fill="#ff3b3b"/>
+</svg><div class="dust"><i style="left:0%;top:0px;animation-delay:0.00s"></i><i style="left:9%;top:2px;animation-delay:0.12s"></i><i style="left:18%;top:4px;animation-delay:0.24s"></i><i style="left:27%;top:0px;animation-delay:0.36s"></i><i style="left:36%;top:2px;animation-delay:0.48s"></i><i style="left:45%;top:4px;animation-delay:0.60s"></i><i style="left:54%;top:0px;animation-delay:0.72s"></i><i style="left:63%;top:2px;animation-delay:0.84s"></i><i style="left:72%;top:4px;animation-delay:0.96s"></i><i style="left:81%;top:0px;animation-delay:1.08s"></i><i style="left:90%;top:2px;animation-delay:1.20s"></i></div></div><span class="shoot"></span>
+    <svg class="tree" viewBox="0 0 300 420">
+      <circle class="halo" cx="150" cy="22" r="26" fill="#fff3c4" opacity=".55"/>
+      <rect x="135" y="372" width="30" height="40" rx="4" fill="#6b4226"/>
+      <path d="M150 40 220 140h-30l60 90h-35l70 105H35l70-105H70l60-90H100z" fill="#1d7347"/>
+      <path d="M150 40 220 140h-30l60 90h-35l70 105H150z" fill="#16603a"/>
+      <path d="M95 132q55 30 120 4M70 222q80 38 165 2M45 324q105 42 215 0" stroke="#f0bd4f" stroke-width="5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <g id="tlights"></g>
+      <g class="orn"><line x1="110" y1="180" x2="110" y2="192" stroke="#f0bd4f"/><circle cx="110" cy="202" r="11" fill="#d0222e"/></g>
+      <g class="orn"><line x1="196" y1="262" x2="196" y2="274" stroke="#f0bd4f"/><circle cx="196" cy="284" r="12" fill="#f0bd4f"/></g>
+      <g class="orn"><line x1="88" y1="290" x2="88" y2="302" stroke="#f0bd4f"/><circle cx="88" cy="312" r="11" fill="#3b8fd6"/></g>
+      <g class="orn"><line x1="170" y1="160" x2="170" y2="170" stroke="#f0bd4f"/><circle cx="170" cy="179" r="9" fill="#fff"/></g>
+      <g class="star"><path d="M150 0l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f0bd4f" stroke="#fff3c4" stroke-width="1.5"/></g>
+    </svg>
+    <div class="gifts"><span class="gift" style="width:62px;height:46px;background:#d0222e"></span><span class="gift" style="width:44px;height:36px;background:#3b8fd6;animation-delay:1s"></span><span class="gift" style="width:54px;height:58px;background:#1d7347;animation-delay:2s"></span></div>
+  </div>
+  <div class="wrap">
+    <h1>Happy Christmas, Teresa!</h1>
+    <p class="sub">What to make with your hamper</p>
+    <div class="tag">To <b>Teresa</b> · from Dave, Kara &amp; Noah</div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <p class="intro">Everything in your hamper was made by hand in our kitchen in Screen, Co. Wexford, apart from the cheese and meats. Tap any card for ideas, or let the gift box pick one for you. Recipes serve 4 unless it says otherwise.</p>
+  </div>
+</header>
+<svg class="tinsel" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 8 Q25 30 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8"/><path class="b" d="M0 8 Q25 30 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8"/></svg>
+
+<style>
+nav.chips{position:sticky;top:0;z-index:20;background:rgba(8,40,28,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+nav.chips .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:820px;margin:0 auto;scrollbar-width:none}
+nav.chips a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:0 15px;border-radius:99px;background:#1d5c3e;min-height:42px;display:flex;align-items:center;gap:6px;transition:background .2s,transform .2s}
+nav.chips a.on{background:var(--red);transform:scale(1.05)}
+nav.chips a:focus-visible{outline:3px solid var(--gold)}
+</style>
+<nav class="chips" aria-label="Sections"><div class="row" id="nav"></div></nav>
+
+<style>
+.surprise{position:relative;z-index:2;max-width:820px;margin:26px auto 4px;padding:0 16px}
+.sbox{background:linear-gradient(135deg,#d0222e,#9d1620);border-radius:22px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;box-shadow:0 8px 0 #6d0e15,0 18px 40px rgba(0,0,0,.35);overflow:hidden;position:relative}
+.sbox::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.05) 22px 44px)}
+.box{position:relative;width:92px;height:92px;cursor:pointer;border:0;background:none;padding:0;z-index:1}
+.box .base{position:absolute;bottom:0;left:6px;width:80px;height:58px;background:#1d7347;border-radius:6px}
+.box .lid{position:absolute;top:14px;left:0;width:92px;height:22px;background:#26905a;border-radius:6px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.box .base::before,.box .lid::before{content:"";position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--gold)}
+.box .bow{position:absolute;top:0;left:30px;width:32px;height:18px;border:5px solid var(--gold);border-radius:50% 50% 0 0;border-bottom:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.box.open .lid{transform:translateY(-26px) rotate(-14deg)}
+.box.open .bow{transform:translateY(-26px) rotate(-14deg)}
+.box:not(.open){animation:shake 2.8s ease-in-out infinite}
+@keyframes shake{0%,84%,100%{transform:none}88%{transform:rotate(-6deg)}92%{transform:rotate(6deg)}96%{transform:rotate(-3deg)}}
+.box:focus-visible{outline:3px solid var(--gold);border-radius:8px}
+.sbox h2{font-size:24px;color:#fff;margin-bottom:4px;position:relative}
+.sbox p{margin:0;color:#ffe9e9;position:relative}
+#idea{min-height:3.2em}
+#idea strong{color:#fff3c4;display:block;font-size:19px}
+.again{margin-top:10px;position:relative;font:700 15px Lato,sans-serif;color:var(--red);background:#fff3c4;border:0;border-radius:99px;padding:0 18px;min-height:44px;cursor:pointer}
+.again:focus-visible{outline:3px solid #fff}
+</style>
+<div class="surprise rv"><div class="sbox">
+  <button class="box" id="box" aria-label="Open the gift box for a surprise idea"><span class="base"></span><span class="lid"></span><span class="bow"></span></button>
+  <div><h2>Not sure what to make?</h2><p id="idea">Tap the present and it will pick a recipe for you.</p><button class="again" id="again" hidden>Another one</button></div>
+</div></div>
+
+<style>
+section.band{padding:34px 0 8px;position:relative;z-index:2}
+section.band h2.st{font-size:clamp(32px,9vw,46px);color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+section.band h2.st svg{flex:none;width:40px;height:40px}
+section.band p.lead{margin:0 0 16px;color:#d9d2c0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.item{background:var(--card);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.22),0 16px 30px rgba(0,0,0,.25);position:relative}
+.item::before{content:"";display:block;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,#fff 14px 28px);background-size:28px 10px;animation:cane 1.6s linear infinite}
+.item:nth-child(2n)::before{background-image:repeating-linear-gradient(90deg,var(--green) 0 14px,var(--gold) 14px 28px)}
+@keyframes cane{to{background-position:28px 0}}
+.item summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:62px 1fr 34px;gap:12px;align-items:center;min-height:76px}
+.item summary::-webkit-details-marker{display:none}
+.item summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
+.item:nth-child(2n) .ic{animation-delay:.8s}
+.ic svg{width:48px;height:48px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.item h3{font-size:22px;color:var(--green)}
+.item .d{font-size:14px;color:#6a6255;margin-top:3px;line-height:1.35}
+.item .n{display:inline-block;margin-top:5px;font-size:12px;font-weight:900;color:#fff;background:var(--red);border-radius:99px;padding:1px 9px}
+.tw{width:34px;height:34px;border-radius:50%;background:#f3e7cf;color:var(--red);display:grid;place-items:center;font:900 22px/1 Lato;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.item[open] .tw{transform:rotate(135deg);background:var(--red);color:#fff}
+.item ul{margin:0;padding:0 16px 14px;list-style:none}
+.item[open] li{animation:drop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.item li{padding:11px 0 11px 32px;border-top:1px dashed #e2d6bd;position:relative}
+.item li::before{content:"";position:absolute;left:3px;top:15px;width:18px;height:18px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:twk 2.2s ease-in-out infinite}
+.item li:nth-child(2n)::before{background:var(--red);animation-delay:.7s}
+@keyframes twk{50%{transform:scale(.7) rotate(30deg);opacity:.5}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+.item li b{color:var(--red)}
+.spark{position:fixed;z-index:50;pointer-events:none;width:10px;height:10px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
+</style>
+<main id="main"></main>
+
+<style>
+.boardw{background:linear-gradient(160deg,#8a5a34,#6b4226);border-radius:26px;padding:16px;box-shadow:0 8px 0 #4a2d18,0 18px 36px rgba(0,0,0,.35)}
+.boardw svg{display:block;width:100%;height:auto}
+.boardw .it{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-play-state:paused}
+.in .boardw .it{animation-play-state:running}
+@keyframes pop{from{transform:scale(0)}}
+.steps{counter-reset:s;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:12px 14px 12px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font:900 17px/32px Lato;text-align:center}
+</style>
+
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.door{display:block;width:100%;perspective:900px;min-height:190px;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.door .dc{display:block;position:relative;width:100%;height:100%;min-height:190px;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.door.open .dc{transform:rotateY(180deg)}
+.door .f,.door .bk{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px}
+.door .f{background:var(--red);display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 4px #f0bd4f88,0 6px 0 #8e121b;overflow:hidden}
+.door:nth-child(2n) .f{background:var(--green);box-shadow:inset 0 0 0 4px #f0bd4f88,0 6px 0 #0f4a2a}
+.door .f::after{content:"";position:absolute;right:-20px;bottom:-20px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%)}
+.door .f .num{font:900 64px/1 'Playfair Display',serif;color:#fff3c4}
+.door .f span{font-weight:900;font-size:19px;color:#fff}
+.door .f small{color:#ffe9e9;font-size:13px}
+.door .bk{display:block;transform:rotateY(180deg);background:var(--card);color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.door .bk h3{font-size:20px;color:var(--green);margin-bottom:6px}
+.door .bk p{margin:3px 0;font-size:15px;line-height:1.4}
+.door .bk b{color:var(--red)}
+.door:focus-visible{outline:3px solid var(--gold);border-radius:18px}
+</style>
+<section class="band" id="week"><div class="wrap">
+  <h2 class="st rv"><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="28" rx="5" fill="#fff"/><rect x="4" y="8" width="32" height="9" rx="4" fill="#d0222e"/><rect x="11" y="3" width="4" height="9" rx="2" fill="#f0bd4f"/><rect x="25" y="3" width="4" height="9" rx="2" fill="#f0bd4f"/><text x="20" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#1d7347" font-family="Lato">25</text></svg>Christmas week</h2>
+  <p class="lead rv">Open a door for each day's meals. Every idea uses what you got, plus a few basics, and every recipe is on this page.</p>
+  <div class="doors" id="days"></div>
+</div></section>
+
+<style>
+.allergen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.al{background:#ffffff12;border:1px solid #ffffff2e;border-radius:14px;padding:12px 14px}
+.al b{display:block;color:var(--gold);font-size:18px}
+footer{position:relative;z-index:2;text-align:center;padding:40px 16px 70px}
+footer p{font-family:'Mountains of Christmas',serif;font-size:clamp(30px,8vw,44px);color:var(--gold);margin:0;line-height:1.1}
+footer small{display:block;margin-top:8px;color:#d9d2c0}
+.wreath{width:120px;height:120px;margin:0 auto 10px;animation:spin2 30s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+</style>
+<style>
+.heat{background:linear-gradient(135deg,#1d7347,#0f4a2a);border-radius:20px;padding:18px;box-shadow:0 6px 0 #0a321d;display:grid;gap:10px}
+.heat .t{display:flex;align-items:center;gap:12px}
+.heat .t svg{flex:none;width:52px;height:52px;animation:bob 3s ease-in-out infinite}
+.heat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.heat li{background:#ffffff14;border-radius:12px;padding:10px 12px}
+.heat li b{color:var(--gold)}
+</style>
+<section class="band" id="heat"><div class="wrap">
+  <h2 class="st rv"><svg viewBox="0 0 40 40"><path d="M20 4c2 8 12 10 12 22a12 12 0 0 1-24 0c0-7 5-9 6-15 2 3 3 5 3 8 3-3 4-9 3-15z" fill="#e0533b"/><path d="M20 22c1 4 6 5 6 10a6 6 0 0 1-12 0c0-3 3-5 3-8 1 1 2 2 2 4 1-2 1-4 1-6z" fill="#f0bd4f"/></svg>Too hot?</h2>
+  <div class="heat rv">
+    <p style="margin:0">The Fire Salt and Smoke Flakes have a kick. Here's how to turn it down so everyone at the table can enjoy them.</p>
+    <ul>
+      <li><b>Start small:</b> a pinch on your own plate, taste, then add more. Easier than taking heat out of a whole pot.</li>
+      <li><b>Mix it down:</b> blend the Fire Salt half and half with plain salt for an everyday version.</li>
+      <li><b>Make it creamy:</b> stir a pinch into butter, sour cream, Greek yogurt or mayo. Dairy calms chilli.</li>
+      <li><b>Balance it:</b> a squeeze of lemon, a little honey or a pinch of sugar takes the edge off.</li>
+      <li><b>Serve something cool:</b> yogurt, cheese, bread or rice on the side.</li>
+      <li><b>Gentler chilli oil:</b> use 1 tbsp of flakes instead of 3 in the same amount of oil.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band" id="allergens"><div class="wrap">
+  <h2 class="st rv"><svg viewBox="0 0 40 40"><path d="M20 3 36 10v10c0 9-7 15-16 18C11 35 4 29 4 20V10z" fill="#f0bd4f"/><path d="M13 20l5 5 9-10" stroke="#1d7347" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Allergens</h2>
+  <div class="allergen rv" id="al"></div>
+  <p class="rv">Not sure about something? Just ask me.</p>
+</div></section>
+
+<footer class="rv">
+  <div class="foot-scene"><svg class="snowman" viewBox="0 0 80 112" aria-hidden="true"><ellipse cx="40" cy="106" rx="30" ry="5" fill="#ffffff22"/><circle cx="40" cy="80" r="26" fill="#fdfdfb"/><circle cx="40" cy="42" r="19" fill="#fdfdfb"/><rect x="26" y="8" width="28" height="18" rx="3" fill="#1b1b1b"/><rect x="20" y="24" width="40" height="5" rx="2" fill="#1b1b1b"/><rect x="26" y="20" width="28" height="4" fill="#d0222e"/><circle cx="33" cy="38" r="2.4" fill="#1b1b1b"/><circle cx="47" cy="38" r="2.4" fill="#1b1b1b"/><path d="M40 43l13 4-13 2z" fill="#f08a24"/><path d="M24 56q16 8 32 0v7q-16 8-32 0z" fill="#d0222e"/><path d="M50 60l6 16-6 2-3-15z" fill="#d0222e"/><circle cx="40" cy="74" r="2.6" fill="#1b1b1b"/><circle cx="40" cy="86" r="2.6" fill="#1b1b1b"/><path d="M16 66L2 54M64 66l14-12" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/></svg><svg class="wreath" viewBox="0 0 120 120" aria-hidden="true" id="wreath"></svg></div>
+  <p>Happy Christmas, and enjoy every bite</p>
+  <small>Dave, Kara and Noah</small><span class="made">Made by hand in Screen, Co. Wexford · Christmas 2026</span>
+</footer>
+
+<script>
+{
+const S=[["preserves", "Your Jars", [["Screen Membrillo", "Spiced apple and pear paste. Fridge once opened, use within a month.", [["Cheese toastie", "Spread membrillo on bread, add grated mature cheddar, close and fry 3 minutes a side."], ["Pork glaze", "Melt 2 tbsp with 1 tbsp water and a squeeze of lemon. Brush on pork chops or the ham for the last 5 minutes."], ["Blue cheese bites", "A cracker, a sliver of blue cheese, a little membrillo and half a walnut."], ["Gravy boost", "Stir 1 tbsp into the gravy for roast pork."], ["Breakfast treat", "Warm a spoonful and swirl it through porridge or Greek yogurt."]]], ["Hunion Marmalade", "Sweet, sticky red onion marmalade. Fridge once opened, use within a month.", [["Goat's cheese tartlets", "Cut ready-rolled puff pastry into 12 squares. Top each with 1 tsp marmalade and a little goat's cheese. Bake at 200°C for 12 to 15 minutes."], ["St Stephen's Day toastie", "Leftover turkey, stuffing, a slice of cheese and a spoon of marmalade, fried in buttered bread."], ["Sausage rolls", "Spread a thin layer on the pastry before rolling around the sausage meat."], ["Burgers and steak sandwiches", "A spoonful on top instead of ketchup."], ["Richer stew", "Stir 2 tbsp into a beef stew or gravy."]]], ["Guinness & Jameson Mustard", "Wholegrain, with Guinness, Jameson, orange and a hint of clove. Fridge once opened.", [["Christmas ham glaze", "Mix 3 tbsp mustard, 3 tbsp brown sugar and 1 tbsp honey. Spread over a scored cooked ham and roast at 200°C for 20 to 25 minutes."], ["Honey mustard cocktail sausages", "Roast 20 cocktail sausages, then toss with 1 tbsp mustard and 1 tbsp honey for the last 5 minutes."], ["Salad dressing", "Shake 1 tsp mustard, 1 tbsp cider vinegar, 3 tbsp olive oil, a pinch of salt and a little honey in a jar."], ["Mustard mash", "Stir 1 tbsp through buttery mashed potato."], ["Roast beef rub", "Spread over beef before roasting for a peppery crust."]]], ["Homemade Mincemeat", "Rich, fruity mincemeat. Store somewhere cool, fridge once opened.", [["Quick mince pies", "Cut circles of ready-rolled shortcrust, press into a bun tin, fill with 1 heaped tsp mincemeat, top with a pastry star and bake at 200°C for 15 to 18 minutes."], ["Ice cream topping", "Warm 2 tbsp with a splash of brandy or orange juice and spoon over vanilla ice cream."], ["Mincemeat crumble", "Mix half a jar through 4 sliced apples, top with crumble and bake at 180°C for 35 minutes."], ["Flapjacks", "Stir 4 tbsp into your usual flapjack mix before baking."], ["Baked apples", "Core 4 apples, fill with mincemeat and bake at 180°C for 30 minutes."]]]]], ["spices", "Your Spice Shelf", [["Smokin' Southeast BBQ Rub", "Smoky, sweet BBQ rub. Keep sealed, best within 6 months.", [["Sticky BBQ chicken", "Rub 2 tbsp into 8 chicken thighs with a little oil. Leave 30 minutes or overnight, then roast at 200°C for 35 to 40 minutes."], ["BBQ wedges", "Toss 1kg potato wedges in 2 tbsp oil and 1 tbsp rub. Roast at 220°C for 35 minutes, turning halfway."], ["Slow-cooker pulled pork", "Rub 3 tbsp over 1.5kg pork shoulder. Cook on low for 8 hours with 100ml apple juice, then shred."], ["Turkey BBQ wraps", "Fry leftover turkey with 1 tbsp rub and a spoon of ketchup. Wrap with slaw."], ["Better burgers", "Mix 1 tbsp into 500g mince before shaping."]]], ["Model County Curry", "A warm curry blend with ras el hanout and baharat. Keep sealed, best within 6 months.", [["Simple chicken curry", "Fry 1 chopped onion. Add 2 tbsp blend and 2 garlic cloves for a minute. Add 500g diced chicken, a tin of tomatoes and 200ml coconut milk. Simmer 20 to 25 minutes."], ["St Stephen's Day turkey curry", "Same method, adding leftover turkey for the last 10 minutes."], ["Curried parsnip soup", "Soften an onion, add 1 tbsp blend, 500g chopped parsnips and 1 litre stock. Simmer 25 minutes and blend."], ["Roast cauliflower", "Toss florets in oil and 1 tbsp blend. Roast at 200°C for 25 minutes."], ["Curry mayo", "Stir 1 tsp into 4 tbsp mayonnaise for turkey sandwiches."]]], ["Hook Head Herby Salt", "Pink salt with rosemary and lemon. Keep sealed, best within 6 months.", [["Crispy roast potatoes", "Parboil, shake to rough the edges, roast in hot oil and sprinkle with the salt as they come out."], ["Lamb or salmon", "Sprinkle over before roasting."], ["Tomato salad", "Sliced tomatoes, olive oil and a pinch of salt."], ["Boiled eggs", "A pinch on a soft-boiled egg."], ["Bloody Mary", "Wet the rim of the glass with lemon and dip in the salt."]]], ["Yellowbelly Fire Salt", "Pink salt with chilli and sun-dried tomato. Punchy, so use less than plain salt. Keep sealed, best within 6 months.", [["Steak or pork chops", "Rub a little on both sides before they go in the pan."], ["Five-minute garlic pasta", "Toss hot spaghetti with olive oil, a crushed garlic clove, parmesan and a good pinch of salt."], ["Eggs and avocado toast", "A pinch on top."], ["Spicy roast veg", "Toss carrots, peppers and onions in oil and the salt. Roast at 200°C for 30 minutes."], ["Corn on the cob", "Rub buttered corn with a pinch."]]], ["Slaney Smoke Flakes", "Smoky chilli, sun-dried tomato and toasted sesame. Keep sealed, best within 6 months.", [["Chilli oil", "Put 3 tbsp flakes in a heatproof jar. Heat 150ml sunflower oil until shimmering, pour over and cool. Keep in the fridge, use within 2 weeks."], ["Pizza", "Sprinkle over as it comes out of the oven."], ["Spicy scrambled eggs", "Stir a pinch in at the end."], ["Noodles and ramen", "A spoonful on top, with a drizzle of the chilli oil."], ["Smoky popcorn", "Toss hot buttered popcorn with a big pinch."], ["Soup", "Scatter over any bowl of soup."]]], ["Vanilla Sugar", "Caster sugar infused with real vanilla pods. Keeps for months, sealed.", [["Christmas morning pancakes", "Use in place of plain sugar in the batter, and sprinkle on top."], ["Homemade custard", "Use it in place of sugar and vanilla."], ["Rice pudding", "Sweeten with it for a proper vanilla flavour."], ["Coffee or hot chocolate", "A spoonful stirred in."], ["Shortbread", "Sprinkle over the top before baking."]]]]], ["drinks", "Cosy Drinks", [["Hot Chocolate Cones", "Cocoa, vanilla sugar, chocolate chips and marshmallows. Each cone makes 2 mugs. Keep dry, best within 3 months.", [["Classic", "Whisk half a cone into a mug of hot milk."], ["Irish hot chocolate", "A drop of Jameson or Baileys and a swirl of cream."], ["Mocha", "Add a shot of espresso."], ["Candy cane", "Stir with a candy cane until it starts to melt."]]]]], ["treats", "Treats and Bread", [["Smoky Rosemary Nuts", "Mixed nuts roasted with garden rosemary, Fire Salt and Smoke Flakes. Keep airtight, best within 2 weeks.", [["Nibbles", "In a bowl with a drink."], ["Cheeseboard", "Scattered round the cheese."], ["Salad", "A handful over a winter salad."], ["Spiced crumble topping", "Chop a handful and scatter over a mincemeat crumble before baking."]]], ["Chocolate Bark", "Milk chocolate swirled with white, cranberries and pistachios, finished with the Herby Salt, Smoke Flakes and Fire Salt. Somewhere cool, within 2 weeks.", [["After dinner", "With coffee."], ["Ice cream topping", "Chop and scatter over vanilla ice cream."], ["Cheeseboard corner", "A few shards beside the cheese. The salty ones love a sharp cheddar."], ["Rocky road", "Melt with butter and golden syrup, stir in broken biscuits and marshmallows, set in a tin."]]], ["Handmade Chocolates", "A mix of flavours: milk pistachio, dark orange, dark with Herby Salt, two-tone, toasted almond and more. Somewhere cool, not the fridge. Within 3 weeks.", [["After dinner", "With a coffee, or hidden from the kids."], ["Hot chocolate dunk", "Drop one into a hot chocolate and stir till it melts."], ["Cheeseboard corner", "A few in one corner of the board."], ["For visitors", "A little dish of them out with the tea."]]], ["Brown Bread", "My own recipe, baked fresh. Best within 2 to 3 days, then toast it. Slice and freeze the rest.", [["Smoked salmon", "With real butter, lemon and black pepper."], ["Soup", "On the side of any Christmas soup."], ["Brown bread ice cream", "Toast crumbs with brown sugar, cool and fold through softened vanilla ice cream. Refreeze."], ["Cheese toast", "Toasted, with cheese and a spoon of Hunion Marmalade."]]]]], ["board", "For the Cheeseboard", [["Cheese and Cured Meats", "An antipasti selection, Serrano Gran Reserva ham, Wensleydale and a smoky cheddar. Into the fridge straight away. Take the cheese out 30 mins before eating.", [["Build the board", "The cheeses and meats, a spoon each of membrillo, Hunion Marmalade and mustard, a handful of the nuts and sliced brown bread."], ["Toasties", "Ham and cheese on brown bread with a smear of mustard."], ["Leftovers", "Chop the meat into a pasta or an omelette."]]]]]];
+const W=[["Christmas Eve", "24", [["Nibbles", "Smoky Rosemary Nuts and Smoke Flakes popcorn"], ["Dinner", "sticky BBQ chicken with BBQ wedges"], ["Dessert", "quick mince pies"]]], ["Christmas Day", "25", [["Breakfast", "Christmas pancakes with vanilla sugar"], ["Dinner", "ham glazed with the Guinness & Jameson Mustard, and roast potatoes finished with Herby Salt"], ["Later", "an Irish hot chocolate by the fire"]]], ["St Stephen's Day", "26", [["Lunch", "turkey, stuffing and Hunion Marmalade toastie on brown bread"], ["Dinner", "Model County turkey curry"]]], ["Sunday 27th", "27", [["Lunch", "the cheeseboard: Wensleydale, smoky cheddar, Serrano and antipasti with membrillo, Hunion Marmalade, mustard, the nuts and brown bread"], ["Dinner", "Fire Salt garlic pasta"]]], ["Monday 28th", "28", [["Lunch", "curried parsnip soup with brown bread"], ["Dinner", "steak or chops with Fire Salt"]]], ["Tuesday 29th", "29", [["Lunch", "noodles with Smoke Flakes chilli oil"], ["Dinner", "salmon with Herby Salt"], ["Dessert", "mincemeat baked apples"]]], ["Wednesday 30th", "30", [["Lunch", "Serrano and smoky cheddar toastie with a smear of mustard"], ["Dinner", "pork chops with the membrillo glaze"], ["Treat", "bark chopped over ice cream"]]]];
+const A=[["Hunion Marmalade", "Sulphites"], ["Guinness & Jameson Mustard", "Mustard, gluten (barley in the Guinness), sulphites"], ["Slaney Smoke Flakes", "Sesame"], ["Hot Chocolate Cones", "Milk"], ["Smoky Rosemary Nuts", "Nuts, egg, sesame"], ["Chocolate Bark", "Nuts, milk, sesame"], ["Handmade Chocolates", "Milk, nuts"], ["Brown Bread", "Gluten, milk"], ["Irish Cheese and Cured Meat", "Milk (check the packs)"]];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const jar=(f,l)=>`<svg viewBox="0 0 48 48"><rect x="12" y="4" width="24" height="8" rx="2" fill="${l}"/><path d="M14 8l-2 2v2l6 0" fill="none"/><rect x="10" y="12" width="28" height="32" rx="7" fill="${f}"/><rect x="14" y="22" width="20" height="12" rx="3" fill="#fff8e6"/><path d="M8 6c4 4 28 4 32 0" stroke="#c0392b" stroke-width="3" fill="none"/></svg>`;
+const pouch=(f)=>`<svg viewBox="0 0 48 48"><path d="M12 6h24l2 38H10z" fill="#c9a06b"/><rect x="16" y="16" width="16" height="16" rx="3" fill="${f}"/><path d="M12 10h24" stroke="#a37c4a" stroke-width="2"/><circle cx="24" cy="38" r="3" fill="#d0222e"/></svg>`;
+const tub=(f)=>`<svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="8" rx="3" fill="#2a2a2a"/><path d="M10 18h28l-3 24H13z" fill="#fff" opacity=".9"/><path d="M12 24h24l-2 16H14z" fill="${f}"/></svg>`;
+const mug=()=>`<svg viewBox="0 0 48 48"><path d="M16 6c0 4 4 4 4 8M24 4c0 4 4 4 4 8" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><rect x="8" y="16" width="26" height="26" rx="6" fill="#d0222e"/><path d="M34 22h4a5 5 0 0 1 0 10h-4" stroke="#d0222e" stroke-width="4" fill="none"/><ellipse cx="21" cy="18" rx="11" ry="3" fill="#5a331f"/><circle cx="17" cy="17" r="2.5" fill="#fff"/><circle cx="24" cy="18" r="2.5" fill="#fff"/></svg>`;
+const bag=()=>`<svg viewBox="0 0 48 48"><path d="M24 6c-3 0-4 4-2 6" stroke="#f0bd4f" stroke-width="3" fill="none"/><path d="M10 14h28l-4 30H14z" fill="#1d7347"/><path d="M10 14h28" stroke="#f0bd4f" stroke-width="3"/><circle cx="20" cy="28" r="4" fill="#5a331f"/><circle cx="28" cy="34" r="4" fill="#3b2216"/><path d="M26 20l6 6-8 2z" fill="#7a4b2a"/></svg>`;
+const bread=()=>`<svg viewBox="0 0 48 48"><path d="M6 30c0-12 8-20 18-20s18 8 18 20v6H6z" fill="#8a5a2b"/><path d="M14 18l4 6M22 15l3 7M30 17l2 7" stroke="#5e3b19" stroke-width="2.5" stroke-linecap="round"/><rect x="6" y="34" width="36" height="6" rx="2" fill="#6e4520"/></svg>`;
+const bagM=()=>`<svg viewBox="0 0 48 48"><path d="M14 10h20l2 32H12z" fill="#f4ecd8"/><path d="M14 12c4 3 16 3 20 0" stroke="#c9a06b" stroke-width="2" fill="none"/><circle cx="24" cy="4" r="0"/><path d="M24 10V4" stroke="#c9a06b" stroke-width="2"/><circle cx="20" cy="26" r="3" fill="#8b4513"/><path d="M27 22l4 8h-8z" fill="#6b3a1e"/><circle cx="26" cy="34" r="3" fill="#e67e22"/></svg>`;
+const IC={"Screen Membrillo":[jar('#c0702e','#f0bd4f'),'#fde7c8'],"Hunion Marmalade":[jar('#7a1f2f','#f0bd4f'),'#f8d9de'],"Guinness & Jameson Mustard":[jar('#c49a32','#2a2a2a'),'#f6ecc8'],"Homemade Mincemeat":[jar('#5a2a1c','#d0222e'),'#f1ddd3'],"Smokin' Southeast BBQ Rub":[tub('#a2341d'),'#f5d7cd'],"Model County Curry":[pouch('#e2a21b'),'#fbeec4'],"Hook Head Herby Salt":[pouch('#f4b9c4'),'#e3f1e3'],"Yellowbelly Fire Salt":[pouch('#e0533b'),'#fbe0d8'],"Slaney Smoke Flakes":[pouch('#b3301f'),'#f6e0cc'],"Vanilla Sugar":[jar('#f7f1e0','#c9a06b'),'#efe6d4'],"Mulled Wine Spice Bags":[bagM(),'#ecd9e0'],"Hot Chocolate":[mug(),'#f3e0d6'],"Chocolates, Bark and Date Trees":[bag(),'#e1efe4'],"Brown Bread":[bread(),'#f2e3cf']};
+IC["Hot Chocolate Cones"]=IC["Hot Chocolate"];IC["Chocolate Bark"]=IC["Handmade Chocolates"]=IC["Chocolates, Bark and Date Trees"];IC["Smoky Rosemary Nuts"]=[tub("#8a5a2b"),"#f1e2cc"];
+
+const cone=()=>`<svg viewBox="0 0 48 48"><path d="M12 8h24L24 46z" fill="#7a4a2a"/><path d="M14 10h20l-3 8H17z" fill="#fff" opacity=".9"/><circle cx="19" cy="9" r="3.4" fill="#fff"/><circle cx="25" cy="7" r="3.4" fill="#ffe1ea"/><circle cx="30" cy="10" r="3" fill="#fff"/><path d="M20 22h8M21 28h6" stroke="#5a331f" stroke-width="2"/><path d="M24 6c-3-4-8-3-8 0 3 1 6 1 8 0zM24 6c3-4 8-3 8 0-3 1-6 1-8 0z" fill="#d0222e"/></svg>`;
+const choc=()=>`<svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="5" fill="#d0222e"/><rect x="9" y="17" width="30" height="20" rx="3" fill="#f4ecd8"/><circle cx="16" cy="23" r="4" fill="#5a331f"/><circle cx="24" cy="23" r="4" fill="#3b2216"/><circle cx="32" cy="23" r="4" fill="#7a4b2a"/><circle cx="16" cy="31" r="4" fill="#3b2216"/><circle cx="24" cy="31" r="4" fill="#f3ead2" stroke="#c9a06b"/><circle cx="32" cy="31" r="4" fill="#5a331f"/><path d="M24 14l-6-6m6 6 6-6" stroke="#f0bd4f" stroke-width="3" stroke-linecap="round"/></svg>`;
+const barkI=()=>`<svg viewBox="0 0 48 48"><path d="M6 30l12-14 10 6-8 16z" fill="#7a4b2a"/><path d="M22 14l18-4-2 16-12 2z" fill="#5a331f"/><path d="M18 38l10-12 14 4-6 10z" fill="#8a5a33"/><path d="M12 26q6-2 8 2M27 16q5 2 9-1M24 33q6 0 10 3" stroke="#f3ead2" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="14" cy="28" r="1.8" fill="#d0222e"/><circle cx="31" cy="20" r="1.8" fill="#5fbf77"/><circle cx="30" cy="34" r="1.8" fill="#d0222e"/></svg>`;
+const nutsI=()=>`<svg viewBox="0 0 48 48"><path d="M6 24h36a18 16 0 0 1-36 0z" fill="#1d7347"/><path d="M6 24h36" stroke="#f0bd4f" stroke-width="3"/><ellipse cx="16" cy="20" rx="5" ry="3.6" fill="#b5793d"/><ellipse cx="25" cy="18" rx="5" ry="3.6" fill="#c8894a"/><ellipse cx="33" cy="21" rx="5" ry="3.6" fill="#a8692f"/><ellipse cx="21" cy="22" rx="4" ry="3" fill="#d29a5c"/><path d="M36 12q4-6 6-4M38 10l-2-4M39 9l2-4" stroke="#3f8f50" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+IC["Hot Chocolate Cones"]=[cone(),'#f6e2d6'];IC["Handmade Chocolates"]=[choc(),'#f8dede'];IC["Chocolate Bark"]=[barkI(),'#efe2d2'];IC["Smoky Rosemary Nuts"]=[nutsI(),'#e3f1e3'];
+const SEC={preserves:'<svg viewBox="0 0 40 40"><rect x="10" y="4" width="20" height="7" rx="2" fill="#f0bd4f"/><rect x="7" y="11" width="26" height="26" rx="7" fill="#d0222e"/><rect x="12" y="19" width="16" height="10" rx="3" fill="#fff8e6"/></svg>',spices:'<svg viewBox="0 0 40 40"><path d="M10 4h20l2 32H8z" fill="#c9a06b"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#e0533b"/></svg>',drinks:'<svg viewBox="0 0 40 40"><rect x="6" y="12" width="22" height="24" rx="6" fill="#d0222e"/><path d="M28 17h3a5 5 0 0 1 0 10h-3" stroke="#d0222e" stroke-width="4" fill="none"/><path d="M13 3c0 3 3 3 3 6M20 2c0 3 3 3 3 6" stroke="#fff" stroke-width="2" fill="none"/></svg>',treats:'<svg viewBox="0 0 40 40"><path d="M20 3 33 32H7z" fill="#1d7347"/><circle cx="16" cy="20" r="3" fill="#d0222e"/><circle cx="23" cy="26" r="3" fill="#f0bd4f"/><rect x="17" y="32" width="6" height="6" fill="#6b4226"/></svg>'};
+
+document.getElementById('main').innerHTML=S.map(([id,t,items])=>`<section class="band" id="${id}"><div class="wrap"><h2 class="st rv">${SEC[id]}${e(t)}</h2><div class="grid">${items.map(([n,d,ideas])=>{const [svg,bg]=IC[n]||[jar('#d0222e','#f0bd4f'),'#f3e7cf'];return `<details class="item rv"><summary><span class="ic" style="background:${bg}">${svg}</span><span><h3>${e(n)}</h3><div class="d">${e(d)}</div><span class="n">${ideas.length} idea${ideas.length===1?'':'s'}</span></span><span class="tw" aria-hidden="true">+</span></summary><ul>${ideas.map(([a,b],i)=>`<li style="animation-delay:${i*.07}s"><b>${e(a)}:</b> ${e(b)}</li>`).join('')}</ul></details>`}).join('')}</div></div></section>`).join('');
+
+const NAV=[["preserves", "Jars"], ["spices", "Spice shelf"], ["drinks", "Drinks"], ["treats", "Treats"], ["board", "Cheeseboard"], ["week", "Christmas week"], ["heat", "Too hot?"], ["allergens", "Allergens"]];
+const nav=document.getElementById('nav');
+nav.innerHTML=NAV.map(([i,t])=>`<a href="#${i}" data-s="${i}">${e(t)}</a>`).join('');
+
+const days=document.getElementById('days');
+days.innerHTML=W.map(([d,n,m])=>`<button class="door rv" aria-label="Open ${e(d)}"><span class="dc"><span class="f"><span class="num">${n}</span><span>${e(d)}</span><small>Tap to open</small></span><span class="bk"><h3>${e(d)}</h3>${m.map(([a,b])=>`<p><b>${e(a)}:</b> ${e(b)}</p>`).join('')}</span></span></button>`).join('');
+days.addEventListener('click',ev=>{const b=ev.target.closest('.door');if(!b)return;b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'));if(b.classList.contains('open'))burst(ev.clientX,ev.clientY)});
+
+
+{const ds=[...document.querySelectorAll('#days .door')];const now=new Date();
+ ds.forEach((d,i)=>{const n=+d.querySelector('.num').textContent;if(i===ds.length-1&&ds.length%2)d.classList.add('finale');
+  if(now.getMonth()===11&&now.getDate()===n){d.classList.add('today');d.querySelector('small').textContent='Today! Tap to open'}
+  d.querySelector('.f').insertAdjacentHTML('beforeend','<svg class="bow" viewBox="0 0 34 22" aria-hidden="true"><path d="M17 11C11 1 2 2 3 9s9 5 14 2zM17 11c6-10 15-9 14-2s-9 5-14 2z" fill="#f0bd4f"/><circle cx="17" cy="11" r="3.5" fill="#fff3c4"/></svg>')})}
+document.getElementById('al').innerHTML=A.map(([a,b])=>`<div class="al"><b>${e(a)}</b>${e(b)}</div>`).join('');
+
+/* wreath */
+let wr='<circle cx="60" cy="60" r="44" fill="none" stroke="#1d7347" stroke-width="20"/>';
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2,x=60+44*Math.cos(a),y=60+44*Math.sin(a);wr+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="4" fill="${i%2?'#16603a':'#26905a'}" transform="rotate(${(a*180/Math.PI+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2,x=60+44*Math.cos(a),y=60+44*Math.sin(a);wr+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${i%2?'#f0bd4f':'#d0222e'}"/>`}
+wr+='<path d="M48 100l12-8 12 8-4 14-8-8-8 8z" fill="#d0222e"/>';
+document.getElementById('wreath').innerHTML=wr;
+
+/* light string */
+const cols=['#ff4d4d','#ffd34d','#4dff88','#4db8ff','#ff7de9'];
+const L=document.getElementById('string');const nb=Math.max(10,Math.round(innerWidth/34));
+for(let i=0;i<nb;i++){const x=(i+.5)/nb,b=document.createElement('span');b.className='bulb';const c=cols[i%5];const y=6+Math.abs(Math.sin(x*Math.PI*4))*30;b.style.cssText=`left:calc(${(x*100).toFixed(2)}% - 7px);top:${y.toFixed(0)}px;background:${c};color:${c};animation-delay:${(i%5)*.3}s,${(i%3)*.5}s`;L.appendChild(b)}
+
+/* tree lights */
+const TL=[[118,150],[150,156],[184,146],[204,136],[96,242],[130,252],[168,250],[210,236],[70,334],[110,346],[150,350],[192,344],[236,328],[140,110],[165,118],[120,290],[180,300],[230,280],[75,290],[150,200],[110,215],[200,195]];
+document.getElementById('tlights').innerHTML=TL.map(([x,y],i)=>`<circle class="l" cx="${x}" cy="${y}" r="5" fill="${cols[i%5]}" style="animation-delay:${(i%6)*.25}s;filter:drop-shadow(0 0 4px ${cols[i%5]})"/>`).join('');
+
+/* countdown */
+const ct=document.getElementById('count');
+function tick(){const n=new Date(),y=n.getMonth()===11&&n.getDate()>25?n.getFullYear()+1:n.getFullYear(),x=new Date(y,11,25),ms=x-n;
+ if(n.getMonth()===11&&n.getDate()===25){ct.innerHTML='<div style="padding:10px 18px"><b>It\'s Christmas!</b></div>';return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+ ct.innerHTML=`<div><b>${d}</b><small>sleeps</small></div><div><b>${h}</b><small>hours</small></div><div><b>${m}</b><small>minutes</small></div>`}
+tick();setInterval(tick,3e4);
+
+/* sparkle burst */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(x,y){if(reduce)return;for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';const a=Math.random()*Math.PI*2,r=40+Math.random()*60;s.style.cssText=`left:${x}px;top:${y}px;background:${['#f0bd4f','#fff3c4','#d0222e','#4dff88'][i%4]};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+document.getElementById('main').addEventListener('toggle',ev=>{const d=ev.target;if(d.open){const r=d.querySelector('summary').getBoundingClientRect();burst(r.right-30,r.top+r.height/2)}},true);
+
+/* surprise */
+const ALL=S.flatMap(([,,items])=>items.flatMap(([n,,ideas])=>ideas.map(([a,b])=>[n,a,b])));
+const box=document.getElementById('box'),idea=document.getElementById('idea'),again=document.getElementById('again');
+function pick(){const [n,a,b]=ALL[Math.floor(Math.random()*ALL.length)];box.classList.remove('open');void box.offsetWidth;box.classList.add('open');idea.innerHTML=`<strong>${e(a)}</strong>${e(b)} <em>(${e(n)})</em>`;again.hidden=false;const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+20)}
+box.addEventListener('click',pick);again.addEventListener('click',pick);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('#cheeseboard .rv').forEach(el=>el.addEventListener('transitionend',()=>{},{once:true}));
+
+/* active nav */
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===x.target.id));const on=nav.querySelector('a.on');if(on)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
+NAV.forEach(([i])=>{const s=document.getElementById(i);if(s)so.observe(s)});
+
+/* snow */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');let fl=[],w,h;
+function size(){w=cv.width=innerWidth*devicePixelRatio;h=cv.height=innerHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+const N=Math.min(90,Math.round(innerWidth/6));
+for(let i=0;i<N;i++)fl.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.4,s:.0006+Math.random()*.0016,d:Math.random()*6});
+function snow(t){cx.clearRect(0,0,w,h);for(const f of fl){f.y+=f.s*(f.r/1.5);if(f.y>1.02){f.y=-.02;f.x=Math.random()}const x=(f.x+Math.sin(t/2600+f.d)*.015)*w,y=f.y*h;cx.globalAlpha=.35+f.r/4;cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,f.r*devicePixelRatio,0,7);cx.fill()}requestAnimationFrame(snow)}
+if(!reduce)requestAnimationFrame(snow);
+
+if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
+}
+</script>
+</body>
+</html>
